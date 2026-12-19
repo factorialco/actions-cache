@@ -1,6 +1,6 @@
 name: "s3 cache"
 author: tespkg
-description: "S3 actions cache with actions/cache@v2 passthrough"
+description: "S3 actions cache with actions/cache@v5 passthrough"
 inputs:
   endpoint:
     description: "s3 / minio endpoint, see: https://docs.min.io/docs/javascript-client-api-reference.html"
@@ -17,10 +17,10 @@ inputs:
     required: false
   accessKey:
     description: s3 / minio accessKey
-    required: true
+    required: false
   secretKey:
     description: s3 / minio secretKey
-    required: true
+    required: false
   sessionToken:
     description: s3 session token - required when using role
     required: false
@@ -33,9 +33,6 @@ inputs:
   key:
     description: "An explicit key for restoring and saving the cache"
     required: true
-  local:
-    description: "An optional path for local cache"
-    required: false
   restore-keys:
     description: "An ordered list of keys to use for restoring the cache if no cache hit occurred for key"
     required: false
@@ -43,14 +40,33 @@ inputs:
     description: "Use github actions/cache as fallback"
     required: false
     default: "true"
+  lookup-only:
+    description: "Check if a restore is successfull but dont download/extract cache."
+    required: false
+    default: "false"
+  restore-only:
+    description: "Restore a cache but don't attempt to save it"
+    required: false
+    default: "false"
+  local:
+    description: "An optional directory on the runner that is checked for the exact key before S3 and filled after a save"
+    required: false
   error-on-s3-exception:
-    description: "Whether to mark the job as failed or not depending on S3 exceptions."
+    description: "Whether to mark the job as failed when the restore from S3 fails"
     required: false
     default: "false"
   save:
-    description: "Whether to save the cache after the job. Set to 'false' for restore-only mode."
+    description: "Whether to save the cache after the job. Set to 'false' for restore-only mode. Kept for workflows written before `restore-only` existed."
     required: false
     default: "true"
+  retry:
+    description: "Enable retry on failure for S3 operations"
+    required: false
+    default: "false"
+  retry-count:
+    description: "Number of times to retry the minio operation in case of failure"
+    required: false
+    default: "3"
   # zip-option:
   #   description: zip options
   #   required: false
@@ -62,6 +78,10 @@ inputs:
 outputs:
   cache-hit:
     description: "A boolean value to indicate an exact match was found for the primary key"
+  cache-size:
+    description: "A integer value denoting the size of the cache object found (measured in bytes)"
+  cache-matched-key:
+    description: "The key of the cache object found, if any"
 runs:
   using: node24
   main: "dist/restore/index.js"

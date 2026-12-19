@@ -4,5 +4,6 @@ export enum State {
     "AccessKey" = "access-key",
     "SecretKey" = "secret-key",
     "SessionToken" = "session-token",
-    "LocalHit" = "local-hit",
+    "Region" = "region",
+    "LocalHit" = "local-hit"
 }

@@ -3,22 +3,21 @@
   "main": "lib/restoreCache.js",
   "license": "MIT",
   "scripts": {
-    "build": "tsc && ncc build -o dist/restore src/restore.ts && ncc build -o dist/save src/save.ts",
+    "build": "tsc && ncc build -o dist/restore src/restore.ts && ncc build -o dist/save src/save.ts && ncc build -o dist/saveOnly src/saveOnly.ts",
     "test": "tsc --noEmit && jest --coverage"
   },
   "dependencies": {
-    "@actions/cache": "^1.0.7",
-    "@actions/core": "^1.10.0",
-    "fs-extra": "^11.1.0",
-    "minio": "^7.1.1"
+    "@actions/cache": "^5.0.5",
+    "@actions/core": "^2.0.3",
+    "@types/node": "^20.5.1",
+    "minio": "^8.0.7",
+    "p-retry": "^6.2.1"
   },
   "devDependencies": {
-    "@types/fs-extra": "^9.0.13",
-    "@types/jest": "^26.0.23",
-    "@types/node": "^24.0.0",
-    "@vercel/ncc": "^0.38.1",
-    "jest": "^27.0.4",
-    "ts-jest": "^27.0.2",
-    "typescript": "^5.0.4"
+    "@types/jest": "^30.0.0",
+    "@vercel/ncc": "^0.44.0",
+    "jest": "^30.0.0",
+    "ts-jest": "^29.4.11",
+    "typescript": "^5.1.6"
   }
 }
